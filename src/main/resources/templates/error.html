@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Erro')}"></head>
+<body>
+<header th:replace="~{layout :: header(false, false)}"></header>
+<main class="narrow">
+  <section class="panel empty" th:switch="${status}">
+    <h2 th:case="403">Acesso negado ou sessão expirada.</h2>
+    <h2 th:case="404">Página ou timbre não encontrado.</h2>
+    <h2 th:case="409">O timbre foi alterado. Abra a versão atual e tente novamente.</h2>
+    <h2 th:case="413">Envio muito grande. Use até 512 MB para o SF2 e 5 MB para a amostra.</h2>
+    <h2 th:case="502">Não foi possível baixar o timbre agora.</h2>
+    <h2 th:case="*">Não foi possível concluir a operação.</h2>
+    <a class="button primary" th:href="@{/}">Voltar à biblioteca</a>
+  </section>
+</main>
+</body>
+</html>

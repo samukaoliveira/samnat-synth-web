@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${title} · SAMNAT Synth|"></title>
+  <link rel="icon" th:href="@{/samnat-synth.svg}">
+  <link rel="stylesheet" th:href="@{/synth.css}">
+  <script defer th:src="@{/synth.js}"></script>
+</head>
+<body>
+<header class="toolbar" th:fragment="header(admin, showLogin)">
+  <div class="wrap">
+    <a class="brand" th:href="@{/}"><img th:src="@{/samnat-synth.svg}" width="42" height="42" alt="">SAMNAT Synth</a>
+    <a th:if="${showLogin}" class="top-button" th:href="@{/login}">
+      <svg class="icon"><use th:href="@{/ui.svg#user}"/></svg> Entrar
+    </a>
+    <form th:if="${admin}" th:action="@{/logout}" method="post">
+      <button class="top-button"><svg class="icon"><use th:href="@{/ui.svg#exit}"/></svg> Sair</button>
+    </form>
+  </div>
+</header>
+</body>
+</html>

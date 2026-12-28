@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Biblioteca de timbres')}"></head>
+<body>
+<header th:replace="~{layout :: header(${admin}, ${!admin})}"></header>
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <h1>Biblioteca de timbres</h1>
+      <p>SoundFonts em formato SF2 para o SAMNAT Synth</p>
+    </div>
+    <a class="button primary" th:if="${admin}" th:href="@{/admin/novo}">
+      <svg class="icon"><use th:href="@{/ui.svg#plus}"/></svg>Novo timbre
+    </a>
+  </div>
+  <p class="success" role="status" th:if="${message}" th:text="${message}"></p>
+  <section class="panel empty" th:if="${fonts.empty}">
+    <img th:src="@{/keyboard.svg}" alt="" width="360" height="150">
+    <h2>A biblioteca ainda está vazia</h2>
+    <p th:if="${!admin}">Os timbres estarão disponíveis para download assim que forem publicados.</p>
+    <p th:if="${admin}">Use “Novo timbre” para publicar seu primeiro arquivo SF2.</p>
+    <a th:if="${!admin}" class="button secondary" th:href="@{/login}">Acesso do administrador</a>
+  </section>
+  <div class="workspace" th:unless="${fonts.empty}" id="catalog">
+    <aside class="categories panel">
+      <h2>Categorias</h2>
+      <button class="category" data-category="" aria-pressed="true">
+        <svg class="icon"><use th:href="@{/ui.svg#grid}"/></svg>Todas <span th:text="${fonts.size()}"></span>
+      </button>
+      <button th:each="entry : ${categories}" th:with="cat=${entry.key}" class="category" th:attr="data-category=${cat}" aria-pressed="false">
+        <img alt="" width="28" height="28" th:src="@{/icons/{icon}.svg(icon=${@instruments.icon(cat)})}">
+        <th:block th:text="${cat}"></th:block>
+        <span th:text="${entry.value}"></span>
+      </button>
+    </aside>
+    <section aria-label="Timbres" class="results">
+      <div class="filters panel">
+        <label class="search">
+          <svg class="icon"><use th:href="@{/ui.svg#search}"/></svg>
+          <input type="search" id="search" placeholder="Buscar timbre ou característica" aria-label="Buscar timbre ou característica">
+        </label>
+        <select id="stars" aria-label="Filtrar por classificação">
+          <option value="0">Todas as estrelas</option>
+          <option value="5">5 estrelas</option>
+          <option value="4">4 estrelas ou mais</option>
+          <option value="3">3 estrelas ou mais</option>
+          <option value="2">2 estrelas ou mais</option>
+        </select>
+        <select id="order" aria-label="Ordenar timbres">
+          <option value="recent">Mais recentes</option>
+          <option value="rating">Mais estrelas</option>
+          <option value="name">Nome (A–Z)</option>
+        </select>
+      </div>
+      <div class="summary">
+        <h2 id="count" aria-live="polite" th:text="${fonts.size() == 1 ? '1 timbre' : fonts.size() + ' timbres'}"></h2>
+        <button class="link" id="clear" hidden>Limpar filtros</button>
+      </div>
+      <div id="list">
+        <article class="slot panel" th:each="sf : ${fonts}"
+                 th:classappend="${@instruments.icon(sf.categoria)}"
+                 th:attr="data-category=${sf.categoria},data-stars=${sf.estrelas}">
+          <div class="meta">
+            <div class="name"><h3 th:text="${sf.nome}"></h3><span class="tag" th:text="${sf.categoria}"></span></div>
+            <p th:text="${sf.descricao}"></p>
+            <audio th:if="${sf.amostra != null}" controls preload="none"
+                   th:attr="aria-label=|Ouvir amostra de ${sf.nome}|" th:src="@{${sf.samplePath()}}"></audio>
+          </div>
+          <form class="rating" method="post" th:action="@{/soundfonts/{id}/avaliar(id=${sf.id})}"
+                th:attr="aria-label=|Avaliar ${sf.nome}|">
+            <div class="rating-line">
+              <div class="stars">
+                <button th:each="i : ${#numbers.sequence(1,5)}" name="estrelas" th:value="${i}"
+                        th:attr="aria-label=|Dar ${i} de 5 estrelas|,aria-pressed=${sf.voto == i}"
+                        th:style="|--fill: ${sf.preenchimento(i)}%|">
+                  <svg class="base"><use th:href="@{/ui.svg#star}"/></svg>
+                  <svg class="gold"><use th:href="@{/ui.svg#star}"/></svg>
+                </button>
+              </div>
+              <strong th:text="${sf.votos > 0 ? sf.media() : '—'}"></strong>
+            </div>
+            <small aria-live="polite" th:text="${(sf.votos == 0 ? 'Sem votos' : sf.votos == 1 ? '1 voto' : sf.votos + ' votos') + (sf.voto == 0 ? ' · Avaliar' : ' · Sua nota ' + sf.voto)}"></small>
+          </form>
+          <div class="actions">
+            <a class="button download" th:href="@{${sf.downloadPath()}}" th:attr="aria-label=|Baixar ${sf.nome} (${sf.tamanho()})|">
+              <svg class="icon"><use th:href="@{/ui.svg#download}"/></svg>Baixar
+              <small th:text="${sf.tamanho()}"></small>
+            </a>
+            <a th:if="${admin}" class="button secondary" th:href="@{/admin/{id}/editar(id=${sf.id})}" th:attr="aria-label=|Editar ${sf.nome}|">
+              <svg class="icon"><use th:href="@{/ui.svg#edit}"/></svg>Editar
+            </a>
+          </div>
+        </article>
+      </div>
+      <div class="empty panel" id="no-results" hidden>
+        <h2>Nenhum timbre encontrado</h2>
+        <p>Tente outro termo de busca ou limpe os filtros.</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

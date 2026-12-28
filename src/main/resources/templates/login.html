@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Acesso do administrador')}"></head>
+<body>
+<header th:replace="~{layout :: header(false, false)}"></header>
+<main class="narrow login">
+  <a class="back" th:href="@{/}">← Biblioteca de timbres</a>
+  <form class="panel fields" method="post" th:action="@{/login}">
+    <h1>Acesso do administrador</h1>
+    <p th:if="${param.error}" role="alert" class="error">Usuário ou senha incorretos.</p>
+    <label>Usuário<input name="username" autocomplete="username" required autofocus></label>
+    <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Entrar</button>
+  </form>
+</main>
+</body>
+</html>

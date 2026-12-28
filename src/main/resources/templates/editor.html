@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${id == null ? 'Novo timbre' : 'Editar timbre'})}"></head>
+<body>
+<header th:replace="~{layout :: header(true, false)}"></header>
+<main class="narrow">
+  <a class="back" th:href="@{/}">← Biblioteca de timbres</a>
+  <form class="panel fields" id="editor" th:object="${form}" method="post" enctype="multipart/form-data"
+        th:action="${id == null} ? @{/admin/novo} : @{/admin/{id}/editar(id=${id})}">
+    <h1 th:text="${id == null ? 'Novo timbre' : 'Editar timbre'}"></h1>
+    <input type="hidden" th:field="*{versao}">
+    <div role="alert" class="error" th:if="${#fields.hasAnyErrors()}">
+      <p th:each="msg : ${#fields.globalErrors()}" th:text="${msg}"></p>
+      <p th:unless="${#fields.hasGlobalErrors()}">Confira os campos e selecione novamente o arquivo para envio.</p>
+    </div>
+    <div class="pair">
+      <label>Nome<input th:field="*{nome}" maxlength="120" required placeholder="Ex. Grand Piano" th:errorclass="invalid"></label>
+      <label>Categoria<input th:field="*{categoria}" list="categories" maxlength="60" required placeholder="Selecione ou digite" th:errorclass="invalid"></label>
+      <datalist id="categories"><option th:each="cat : ${categories}" th:value="${cat}"></option></datalist>
+    </div>
+    <label>Características do timbre
+      <textarea th:field="*{descricao}" rows="3" maxlength="300" required placeholder="Brilhante, versátil e aveludado." th:errorclass="invalid"></textarea>
+    </label>
+    <label>Arquivo SoundFont (.sf2)
+      <input type="file" name="arquivo" accept=".sf2" th:required="${id == null}">
+      <small>Até 512 MB. <span th:if="${id != null}">Deixe em branco para manter o arquivo atual.</span></small>
+    </label>
+    <div class="sample">
+      <label>Amostra de áudio (opcional)
+        <input type="file" name="amostra" accept=".mp3,.wav,.ogg,.m4a">
+        <small>MP3, WAV, OGG ou M4A de até 5 MB.</small>
+      </label>
+      <div th:if="${samplePath != null}">
+        <audio controls preload="none" aria-label="Amostra atual" th:src="@{${samplePath}}"></audio>
+        <label class="remove-sample"><input type="checkbox" name="removerAmostra" value="true">Remover amostra atual</label>
+      </div>
+    </div>
+    <div class="buttons">
+      <button th:if="${id != null}" class="link danger" id="ask-delete" type="button">Excluir timbre</button>
+      <a class="button secondary" th:href="@{/}">Cancelar</a>
+      <button class="primary" th:text="${id == null ? 'Publicar timbre' : 'Salvar alterações'}"></button>
+    </div>
+  </form>
+  <dialog th:if="${id != null}" id="confirm-delete" aria-labelledby="delete-title">
+    <h2 id="delete-title">Excluir timbre?</h2>
+    <p>O timbre “<span th:text="${form.nome}"></span>” será removido do catálogo e do bucket. Esta ação não pode ser desfeita.</p>
+    <form class="buttons" method="post" th:action="@{/admin/{id}/excluir(id=${id})}">
+      <input type="hidden" name="versao" th:value="${form.versao}">
+      <button class="secondary" type="button" id="cancel-delete" autofocus>Cancelar</button>
+      <button class="destructive">Excluir timbre</button>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>
