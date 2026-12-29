@@ -1,0 +1,16 @@
+SAMNAT Synth — 42 pianos em 4/4 a 120 BPM
+
+Cada WAV dura 58 segundos. O índice pianos.md e o arquivo catalogo-crud.csv relacionam os nomes aos SoundFonts e às amostras. Os 11 pianos do Banco e os 31 de Misturas incluem os seis arquivos da subpasta Pianos. As duas versões de SAMNAT Stage Grand estão identificadas pela pasta de origem.
+
+Execução
+
+A gravação de origem é /home/samuka/soundfonts/Teste de pianos.mid. Como ela não especificava compasso ou andamento, a edição usa 4/4 a 120 BPM, com 960 pulsos por semínima. O primeiro acorde abre o compasso. Cada compasso dura 2 segundos. A edição mantém a sequência de 197 notas em 141 instantes de ataque. As notas dos acordes foram agrupadas e as passagens rápidas usam semicolcheias de 125 ms. As durações mínimas são de uma semicolcheia. O pedal foi refeito com 20 ciclos de sustentação, com soltura final aos 57 s.
+
+Teste de pianos - quantizado 120 BPM.mid é a versão usada nos áudios. Para que as notas suaves apareçam também nos pianos de menor resposta, a intensidade de cada ataque é a raiz quadrada de 105 vezes a intensidade original, arredondada ao inteiro mais próximo. O ataque mais forte continua em 105.
+Teste de pianos - 120 BPM - dinâmica original.mid mantém as intensidades da gravação com os mesmos tempos e pedal. A versão antiga de 60 BPM não foi usada.
+
+Áudio
+
+FluidSynth 2.2.5, banco 0, programa 0, ganho 0,4 e polifonia de 512 vozes. O sintetizador recebe os eventos por posição no áudio. Reverb e chorus estão desativados, com os envios MIDI CC91 e CC93 zerados. A ressonância e o decaimento próprios de cada SF2 foram preservados. Os últimos 250 ms têm uma saída gradual para evitar um corte no final.
+
+Os WAVs principais são PCM de 16 bits, estéreo a 44,1 kHz. A pasta amostras-crud contém os mesmos trechos em PCM de 16 bits, mono a 32 kHz, abaixo de 5 MB por arquivo.

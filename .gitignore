@@ -6,3 +6,5 @@ target/
 *.iml
 .vscode/
 *.log
+renders-pianos/*.wav
+renders-pianos/amostras-crud/

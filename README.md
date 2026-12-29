@@ -12,7 +12,7 @@ Use o JDK 25 e Maven 3.9 ou superior. O arquivo `.tool-versions` seleciona o Ope
 
 | Variável | Valor |
 | --- | --- |
-| `DATABASE_URL` | URL JDBC direta do Neon com usuário, senha e parâmetros TLS, no padrão do `contas-java`. Codifique os caracteres especiais do usuário e da senha para URL. |
+| `DATABASE_URL` | URL JDBC do Neon começando com `jdbc:postgresql://`. Informe usuário e senha nos parâmetros `user` e `password`, como no exemplo do `.env.example`. Não cole aqui a URL de conexão no formato `postgresql://usuario:senha@host`. Codifique caracteres especiais do usuário e senha para URL. |
 | `ORACLE_ENDPOINT` | Link da API S3, por exemplo `https://NAMESPACE.compat.objectstorage.sa-saopaulo-1.oraclecloud.com`. Informe o nome do bucket separadamente. |
 | `ORACLE_REGION` | Região do bucket. O padrão é `sa-saopaulo-1`. |
 | `ORACLE_BUCKET` | Nome do bucket. |
