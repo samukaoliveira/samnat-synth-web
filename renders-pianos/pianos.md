@@ -67,6 +67,16 @@ Os 42 pianos tocam a mesma sequência em 4/4, sem reverb ou chorus do sintetizad
   Piano de palco com ataque definido e som estéreo amplo. O brilho aumenta com a força do toque, e as notas perdem volume aos poucos, deixando espaço entre os acordes.
 - **SAMANT RD90 Pad** · [WAV estéreo](Misturas%20de%20Pianos__SAMANT%20RD90%20Pad.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__SAMANT%20RD90%20Pad.wav)  
   O ataque do RD90 vem acompanhado de um pad suave que ganha presença à medida que o piano decai. A sustentação prolongada liga os acordes e favorece baladas e introduções.
+- **A001 So True Palco** · [WAV estéreo](Misturas%20de%20Pianos__A001%20So%20True%20Palco.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__A001%20So%20True%20Palco.wav)  
+  Piano acústico estéreo com duas camadas de velocidade e amostras sem loop. Tem ataque claro e decaimento natural, com boa resposta às mudanças de intensidade.
+- **A001 So True...** · [WAV estéreo](Misturas%20de%20Pianos__A001%20So%20True....wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__A001%20So%20True....wav)  
+  Piano acústico estéreo de cauda longa, com resposta expressiva e decaimento natural. O ataque ganha corpo conforme a intensidade, adequado a frases sustentadas e solos.
+- **SAMNAT Five Grand Palco** · [WAV estéreo](Misturas%20de%20Pianos__SAMNAT%20Five%20Grand%20Palco.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__SAMNAT%20Five%20Grand%20Palco.wav)  
+  Combinação de piano vertical e vários grands, preparada para palco. Reúne corpo nos graves, médios definidos e brilho controlado para atravessar uma mixagem.
+- **SAMNAT Five Grand** · [WAV estéreo](Misturas%20de%20Pianos__SAMNAT%20Five%20Grand.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__SAMNAT%20Five%20Grand.wav)  
+  Camada ampla de piano formada por diferentes grands e um vertical. O timbre combina graves cheios, médios ricos e agudos presentes, com resposta variada ao toque.
+- **SAMNAT Six True Concert** · [WAV estéreo](Misturas%20de%20Pianos__SAMNAT%20Six%20True%20Concert.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__SAMNAT%20Six%20True%20Concert.wav)  
+  Grand de concerto composto por camadas do Five Grand Palco e do A001 So True Palco. Une corpo e projeção com resposta dinâmica e detalhe no ataque.
 - **SAMANT True Grand** · [WAV estéreo](Misturas%20de%20Pianos__SAMANT%20True%20Grand.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__SAMANT%20True%20Grand.wav)  
   Piano de cauda com graves redondos, médios encorpados e agudos suaves. A imagem estéreo ampla dá espaço aos acordes, e o ataque ganha brilho nos toques mais fortes.
 - **SAMNAT Concert Grand - MidStage V3** · [WAV estéreo](Misturas%20de%20Pianos__SAMNAT%20Concert%20Grand%20-%20MidStage%20V3.wav) · [Amostra do CRUD](amostras-crud/Misturas%20de%20Pianos__SAMNAT%20Concert%20Grand%20-%20MidStage%20V3.wav)  
